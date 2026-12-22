@@ -1,0 +1,99 @@
+/* ==========================================================================
+   WhatsApp Floating Action Button Styles
+   ========================================================================== */
+.whatsapp-float-wrap {
+  position: fixed;
+  bottom: 2rem;
+  right: 2rem;
+  z-index: 990;
+}
+
+.whatsapp-float-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 3.75rem;
+  height: 3.75rem;
+  background-color: #25D366;
+  color: #FFFFFF;
+  border-radius: 9999px;
+  box-shadow: 0 4px 16px rgba(37, 211, 102, 0.45), 0 2px 6px rgba(0, 0, 0, 0.15);
+  text-decoration: none;
+  cursor: pointer;
+  position: relative;
+  transition: transform var(--transition-base, 250ms ease), box-shadow var(--transition-base, 250ms ease);
+}
+
+.whatsapp-float-btn:hover {
+  transform: scale(1.08);
+  box-shadow: 0 6px 22px rgba(37, 211, 102, 0.6), 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+.whatsapp-float-btn:focus-visible {
+  outline: 3px solid #BE9552;
+  outline-offset: 3px;
+}
+
+.whatsapp-float-btn__icon-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+}
+
+.whatsapp-float-btn__svg {
+  width: 2rem;
+  height: 2rem;
+  fill: #FFFFFF;
+  transition: transform var(--transition-fast, 150ms ease);
+}
+
+.whatsapp-float-btn:hover .whatsapp-float-btn__svg {
+  transform: scale(1.05);
+}
+
+.whatsapp-float-btn__tooltip {
+  position: absolute;
+  right: calc(100% + 0.85rem);
+  white-space: nowrap;
+  background-color: #0F2018;
+  color: #FFFFFF;
+  padding: 0.4rem 0.75rem;
+  border-radius: 6px;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+  border: 1px solid rgba(190, 149, 82, 0.3);
+  pointer-events: none;
+  opacity: 0;
+  transform: translateX(6px);
+  transition: opacity 180ms ease, transform 180ms ease;
+}
+
+.whatsapp-float-btn:hover .whatsapp-float-btn__tooltip {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* Mobile Responsive Adjustments */
+@media (max-width: 640px) {
+  .whatsapp-float-wrap {
+    bottom: 1.25rem;
+    right: 1.25rem;
+  }
+
+  .whatsapp-float-btn {
+    width: 3.25rem;
+    height: 3.25rem;
+  }
+
+  .whatsapp-float-btn__svg {
+    width: 1.75rem;
+    height: 1.75rem;
+  }
+
+  .whatsapp-float-btn__tooltip {
+    display: none;
+  }
+}
