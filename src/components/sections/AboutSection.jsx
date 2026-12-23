@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { CheckCircle2, ArrowRight, ShieldCheck, BookOpen, Sparkles } from 'lucide-react';
 import Container from '../common/Container';
 import Button from '../common/Button';
@@ -6,6 +6,31 @@ import Badge from '../common/Badge';
 
 export default function AboutSection() {
   const [imageError, setImageError] = useState(false);
+  const [isImageVisible, setIsImageVisible] = useState(false);
+  const imageFrameRef = useRef(null);
+
+  useEffect(() => {
+    const el = imageFrameRef.current;
+    if (!el || typeof IntersectionObserver === 'undefined') {
+      setIsImageVisible(true);
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            setIsImageVisible(true);
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.2 }
+    );
+
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
 
   const handleExploreCourses = (e) => {
     if (e && e.preventDefault) {
@@ -33,7 +58,10 @@ export default function AboutSection() {
         <div className="about-section__grid">
           {/* Left Column: Editorial Image Composition */}
           <div className="about-section__image-col">
-            <div className="about-section__image-frame">
+            <div
+              ref={imageFrameRef}
+              className={`about-section__image-frame ${isImageVisible ? 'about-section__image-frame--visible' : ''}`}
+            >
               {!imageError ? (
                 <img
                   src="/quran-about.jpg"

@@ -65,7 +65,7 @@ export default function ContactSection() {
             <div className="contact-info__header">
               <div className="contact-info__brand-badge">
                 <img
-                  src="/academy-logo.jpg"
+                  src="/academy-logo.png"
                   alt="Al-Amir Online Quran Academy Logo"
                   className="contact-info__logo-img"
                 />

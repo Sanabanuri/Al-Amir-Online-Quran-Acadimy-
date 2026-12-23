@@ -8,7 +8,6 @@ import CoursesSection from './components/sections/CoursesSection';
 import HowItWorks from './components/sections/HowItWorks';
 import FeaturesSection from './components/sections/FeaturesSection';
 import TestimonialsSection from './components/sections/TestimonialsSection';
-import PricingSection from './components/sections/PricingSection';
 import FAQSection from './components/sections/FAQSection';
 import ContactSection from './components/ContactSection';
 import Footer from './components/Footer';
@@ -46,10 +45,7 @@ function App() {
         {/* 3.7 Testimonials Section */}
         <TestimonialsSection />
 
-        {/* 3.8 Pricing Section */}
-        <PricingSection />
-
-        {/* 3.9 FAQ Section */}
+        {/* 3.8 FAQ Section */}
         <FAQSection />
 
         {/* 3.10 Contact Section */}
