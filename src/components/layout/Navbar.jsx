@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { BookOpen, Menu, X, ArrowRight } from 'lucide-react';
+import { Menu, X, ArrowRight, Sun, Moon } from 'lucide-react';
 import Container from '../common/Container';
 import Button from '../common/Button';
 
@@ -8,7 +8,6 @@ const NAV_ITEMS = [
   { label: 'About', href: '#about' },
   { label: 'Courses', href: '#courses' },
   { label: 'Why Choose Us', href: '#why-choose-us' },
-  { label: 'Pricing', href: '#pricing' },
   { label: 'Testimonials', href: '#testimonials' },
   { label: 'FAQ', href: '#faq' },
   { label: 'Contact', href: '#contact' },
@@ -17,7 +16,27 @@ const NAV_ITEMS = [
 export default function Navbar() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
+  const [theme, setTheme] = useState(() => {
+    if (typeof window !== 'undefined') {
+      return localStorage.getItem('theme') || 'light';
+    }
+    return 'light';
+  });
   const menuButtonRef = useRef(null);
+
+  // Sync dark/light theme attribute on <html> and persist choice
+  useEffect(() => {
+    document.documentElement.setAttribute('data-theme', theme);
+    try {
+      localStorage.setItem('theme', theme);
+    } catch {
+      // ignore storage errors
+    }
+  }, [theme]);
+
+  const toggleTheme = () => {
+    setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'));
+  };
 
   // Monitor scroll for subtle shadow & compact navbar
   useEffect(() => {
@@ -92,7 +111,7 @@ export default function Navbar() {
               aria-label="Al-Amir Online Quran Academy - Home"
             >
               <img
-                src="/academy-logo.jpg"
+                src="/academy-logo.png"
                 alt="Al-Amir Online Quran Academy Logo"
                 className="navbar__logo-img"
               />
@@ -117,30 +136,43 @@ export default function Navbar() {
               ))}
             </ul>
 
-          {/* Desktop Call to Action */}
-          <div className="navbar__actions">
-            <Button
-              variant="secondary"
-              size="md"
-              href="#trial"
-              onClick={(e) => handleNavClick(e, '#trial')}
-            >
-              Book Free Trial
-            </Button>
-          </div>
+            {/* Theme Toggle & Actions */}
+            <div className="navbar__right-controls">
+              <button
+                type="button"
+                className="theme-toggle"
+                onClick={toggleTheme}
+                aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
+                title={theme === 'dark' ? 'Light Mode' : 'Dark Mode'}
+              >
+                {theme === 'dark' ? <Sun size={18} /> : <Moon size={18} />}
+              </button>
 
-            {/* Mobile Hamburger Toggle */}
-            <button
-              ref={menuButtonRef}
-              type="button"
-              className="navbar__toggle"
-              aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
-              aria-expanded={mobileMenuOpen}
-              aria-controls="mobile-nav-menu"
-              onClick={() => setMobileMenuOpen((prev) => !prev)}
-            >
-              {mobileMenuOpen ? <X size={26} /> : <Menu size={26} />}
-            </button>
+              {/* Desktop Call to Action */}
+              <div className="navbar__actions">
+                <Button
+                  variant="secondary"
+                  size="md"
+                  href="#trial"
+                  onClick={(e) => handleNavClick(e, '#trial')}
+                >
+                  Book Free Trial
+                </Button>
+              </div>
+
+              {/* Mobile Hamburger Toggle */}
+              <button
+                ref={menuButtonRef}
+                type="button"
+                className="navbar__toggle"
+                aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+                aria-expanded={mobileMenuOpen}
+                aria-controls="mobile-nav-menu"
+                onClick={() => setMobileMenuOpen((prev) => !prev)}
+              >
+                {mobileMenuOpen ? <X size={26} /> : <Menu size={26} />}
+              </button>
+            </div>
           </nav>
         </Container>
       </header>
@@ -160,7 +192,7 @@ export default function Navbar() {
           <div className="mobile-menu__header">
             <div className="navbar__logo">
               <img
-                src="/academy-logo.jpg"
+                src="/academy-logo.png"
                 alt="Al-Amir Online Quran Academy Logo"
                 className="navbar__logo-img"
               />

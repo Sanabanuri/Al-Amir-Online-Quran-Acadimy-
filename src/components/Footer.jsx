@@ -32,7 +32,6 @@ export default function Footer() {
     { label: 'About Us', href: '#about' },
     { label: 'Quran Courses', href: '#courses' },
     { label: 'How It Works', href: '#how-it-works' },
-    { label: 'Tuition & Plans', href: '#pricing' },
     { label: 'Frequently Asked Questions', href: '#faq' },
     { label: 'Contact Admissions', href: '#contact' },
   ];
@@ -59,7 +58,7 @@ export default function Footer() {
                 aria-label="Al-Amir Online Quran Academy - Return to Top"
               >
                 <img
-                  src="/academy-logo.jpg"
+                  src="/academy-logo.png"
                   alt="Al-Amir Online Quran Academy Logo"
                   className="footer__logo-img"
                 />
